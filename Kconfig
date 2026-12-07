@@ -1,0 +1,5 @@
+config ZMK_INPUT_PROCESSOR_ACCELERATION
+    bool "Pointer acceleration input processor"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_ACCELERATION_ENABLED
+    depends on ZMK_POINTING
