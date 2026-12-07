@@ -16,6 +16,13 @@
 #define SCROLL 5
 #define MEDIA_BT 6
 
+// Hold-tap tuning (same as roBa)
+// balanced: a quick roll like A then Space stays "a " instead of Ctrl+Space.
+&mt {
+    flavor = "balanced";
+    quick-tap-ms = <0>;
+};
+
 / {
     macros {
         zoom_in_wheel: zoom_in_wheel {
