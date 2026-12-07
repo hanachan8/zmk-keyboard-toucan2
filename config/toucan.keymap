@@ -91,7 +91,7 @@
         function {
             display-name = "FUNCTION";
             bindings = <
-&kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &mt LCTRL F4  &kp F5  &kp F6  &kp F11  &trans  &kp HASH  &kp MINUS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH  &mt LSHFT F1  &kp F2  &kp F3  &kp F10  &kp F13  &kp AMPERSAND  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &trans  &trans  &trans  &trans  &trans  &trans
+&kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &kp LCTRL  &kp F4  &kp F5  &kp F6  &kp F11  &kp HASH  &kp MINUS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH  &kp LSHFT  &kp F1  &kp F2  &kp F3  &kp F10  &kp AMPERSAND  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
