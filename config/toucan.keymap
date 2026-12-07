@@ -16,13 +16,11 @@
 #define SCROLL 5
 #define MEDIA_BT 6
 
-// Hold-tap tuning (same idea as roBa)
-// balanced: a quick roll like A then S stays "a s" instead of Ctrl+S.
-// require-prior-idle-ms: while typing fast, these keys always act as taps.
+// Hold-tap tuning (same as roBa)
+// balanced: a quick roll like A then Space stays "a " instead of Ctrl+Space.
 &mt {
     flavor = "balanced";
     quick-tap-ms = <0>;
-    require-prior-idle-ms = <125>;
 };
 
 / {
