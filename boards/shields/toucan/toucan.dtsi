@@ -5,7 +5,7 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 
-//#define TOUCAN_WIN_MODE
+#define TOUCAN_WIN_MODE
 
 / {
     chosen {
@@ -115,7 +115,7 @@
             #input-processor-cells = <0>;
 
             codes = <INPUT_BTN_TOUCH>;      // watch for the 'touch' pseudo button
-            bindings  = <&mo 4>;            // Activate Layer 4 while held &mo 4
+            bindings  = <&mo 4>;            // Activate Layer 4 (TOUCH) while touching
         };
 
         swipe_button_mapper: swipe_button_mapper {
@@ -147,7 +147,7 @@
         device = <&trackpad_split>;
         input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
-            layers = <1 2>;
+            layers = <5>;   // SCROLL layer (config/toucan.keymap)
             input-processors = <
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 20
