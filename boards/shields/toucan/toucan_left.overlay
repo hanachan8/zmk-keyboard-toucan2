@@ -59,9 +59,54 @@ nice_view_spi: &spi0 {
     };
 };
 
+/ {
+    // GEST layer (1): one-finger drag becomes shortcuts instead of moving the cursor.
+    // Pointer X/Y are moved to RX/RY so two-finger scroll (wheel) keeps working.
+    gest_xy_mapper: gest_xy_mapper {
+        compatible = "zmk,input-processor-code-mapper";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_REL>;
+        map = <INPUT_REL_X INPUT_REL_RX>, <INPUT_REL_Y INPUT_REL_RY>;
+    };
+
+    // Drag left / right: Back / Forward
+    gest_x_mapper: gest_x_mapper {
+        compatible = "zmk,input-processor-zoom";
+        #input-processor-cells = <0>;
+        event-code = <INPUT_REL_RX>;
+        sensitivity = <150>;          // larger = longer drag per step
+        bindings = <&kp LA(LEFT)>, <&kp LA(RIGHT)>;
+        track-remainders;
+    };
+
+    // Drag up / down: Previous tab / Next tab
+    gest_y_mapper: gest_y_mapper {
+        compatible = "zmk,input-processor-zoom";
+        #input-processor-cells = <0>;
+        event-code = <INPUT_REL_RY>;
+        sensitivity = <150>;
+        bindings = <&kp LC(PAGE_UP)>, <&kp LC(PAGE_DOWN)>;
+        track-remainders;
+    };
+
+    // Three-finger swipe while GEST is held
+    // up: reopen closed tab / right: next desktop / down: close tab / left: previous desktop
+    gest_swipe_mapper: gest_swipe_mapper {
+        compatible = "zmk,input-processor-behaviors";
+        #input-processor-cells = <0>;
+        codes = <INPUT_BTN_NORTH INPUT_BTN_EAST INPUT_BTN_SOUTH INPUT_BTN_WEST>;
+        bindings = <&kp LC(LS(T))>, <&kp LC(LG(RIGHT))>, <&kp LC(W)>, <&kp LC(LG(LEFT))>;
+    };
+};
+
 &trackpad_listener {
     status = "okay";
     input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+
+    gesture {
+        layers = <1>;   // GEST layer (config/toucan.keymap)
+        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&gest_swipe_mapper>;
+    };
 };
 
 &zip_zoom_mapper {
