@@ -4,6 +4,7 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
+#include <behaviors/input_gestures_accel.dtsi>
 
 #define TOUCAN_WIN_MODE
 
@@ -139,7 +140,7 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split>;
-        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+        input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
             layers = <5>;   // SCROLL layer (config/toucan.keymap)
             input-processors = <
@@ -149,4 +150,16 @@
             >;
         };
     };
+};
+
+// Trackpad pointer acceleration (zmk-pointing-acceleration module)
+// Slow movement keeps its current speed; fast movement is sped up.
+&pointer_accel {
+    input-type = <INPUT_EV_REL>;
+    track-remainders;
+    min-factor = <1000>;          // 1.0x at slow speed (unchanged)
+    max-factor = <2500>;          // up to 2.5x at fast speed
+    speed-threshold = <1000>;     // acceleration starts above this speed
+    speed-max = <5000>;           // full acceleration from this speed
+    acceleration-exponent = <2>;  // smooth curve
 };
