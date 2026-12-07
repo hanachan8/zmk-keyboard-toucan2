@@ -43,8 +43,25 @@ nice_view_spi: &spi0 {
     ;
 };
 
+/ {
+    // Trackpad pointer acceleration (only the left half receives trackpad input).
+    // Slow movement keeps its current speed; fast movement is sped up.
+    pointer_accel: pointer_accel {
+        compatible = "zmk,input-processor-acceleration";
+        #input-processor-cells = <0>;
+        input-type = <INPUT_EV_REL>;
+        track-remainders;
+        min-factor = <1000>;          // 1.0x at slow speed (unchanged)
+        max-factor = <2500>;          // up to 2.5x at fast speed
+        speed-threshold = <1000>;     // acceleration starts above this speed
+        speed-max = <5000>;           // full acceleration from this speed
+        acceleration-exponent = <2>;  // smooth curve
+    };
+};
+
 &trackpad_listener {
     status = "okay";
+    input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
 };
 
 &zip_zoom_mapper {
