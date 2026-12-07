@@ -8,13 +8,14 @@
 // (see is_touching_processor in boards/shields/toucan/toucan.dtsi).
 // SCROLL (5) turns trackpad movement into scrolling (scroller in toucan.dtsi).
 
-#define DEFAULT 0
-#define M_MOUSE 1
-#define FUNCTION 2
-#define NUMBER 3
+// GEST (1): while held, trackpad drags/swipes send shortcuts (toucan_left.overlay).
+#define BASE 0
+#define GEST 1
+#define FUNC 2
+#define NUM 3
 #define TOUCH 4
-#define SCROLL 5
-#define MEDIA_BT 6
+#define SCRL 5
+#define MEDIA 6
 
 / {
     macros {
@@ -94,28 +95,28 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "DEFAULT";
+            display-name = "BASE";
             bindings = <
 &mt LALT Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 5 I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &lt 1 SEMI  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt 2 SPACE  &lt 1 TAB  &kp BSPC  &lt 3 ENTER  &kp RIGHT_WIN
             >;
         };
 
         m_mouse {
-            display-name = "M_MOUSE";
+            display-name = "GEST";
             bindings = <
-&trans  &kp LS(LC(TAB))  &kp UP_ARROW  &kp LC(TAB)  &zoom_in_wheel  &trans  &kp HOME  &trans  &kp PAGE_UP  &kp RALT  &trans  &kp LEFT_ARROW  &kp RIGHT  &kp RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &kp RCTRL  &trans  &kp LS(LG(LEFT_ARROW))  &trans  &kp LS(LG(RIGHT_ARROW))  &zoom_out_wheel  &trans  &kp END  &trans  &kp PAGE_DOWN  &kp RSHFT  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         function {
-            display-name = "FUNCTION";
+            display-name = "FUNC";
             bindings = <
 &kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &kp LCTRL  &kp F4  &kp F5  &kp F6  &kp F11  &kp HASH  &kp MINUS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH  &kp LSHFT  &kp F1  &kp F2  &kp F3  &kp F10  &kp AMPERSAND  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         number {
-            display-name = "NUMBER";
+            display-name = "NUM";
             bindings = <
 &kp KP_PLUS  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_MINUS  &trans  &kp HOME  &kp UP  &kp PAGE_UP  &kp RALT  &kp KP_ASTERISK  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_SLASH  &kp PERCENT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp RCTRL  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT  &kp EQUAL  &kp END  &trans  &kp PAGE_DOWN  &kp RIGHT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans
             >;
@@ -129,14 +130,14 @@
         };
 
         scroll {
-            display-name = "SCROLL";
+            display-name = "SCRL";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         media_bt {
-            display-name = "MEDIA_BT";
+            display-name = "MEDIA";
             bindings = <
 &studio_unlock  &trans  &trans  &trans  &kp C_VOL_UP  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &kp C_MUTE  &bootloader  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp C_VOL_DN  &sys_reset  &trans  &trans  &trans  &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &bt BT_CLR_ALL
             >;
