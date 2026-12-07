@@ -105,7 +105,8 @@ nice_view_spi: &spi0 {
 
     gesture {
         layers = <1>;   // GEST layer (config/toucan.keymap)
-        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&gest_swipe_mapper>;
+        // No is_touching_processor here: the TOUCH layer stays off while GEST is held.
+        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&gest_swipe_mapper>;
     };
 };
 
