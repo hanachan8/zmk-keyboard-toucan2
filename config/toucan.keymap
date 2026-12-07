@@ -7,8 +7,8 @@
 // TOUCH (4) is fixed: the Toucan2 trackpad turns it on while a finger is on the pad
 // (see is_touching_processor in boards/shields/toucan/toucan.dtsi).
 // SCROLL (5) turns trackpad movement into scrolling (scroller in toucan.dtsi).
-
 // GEST (1): while held, trackpad drags/swipes send shortcuts (toucan_left.overlay).
+
 #define BASE 0
 #define GEST 1
 #define FUNC 2
@@ -19,6 +19,7 @@
 
 // Hold-tap tuning (same as roBa)
 // balanced: a quick roll like A then Space stays "a " instead of Ctrl+Space.
+
 &mt {
     flavor = "balanced";
     quick-tap-ms = <0>;
@@ -82,19 +83,19 @@
     combos {
         compatible = "zmk,combos";
 
-        combo_lshift {
-            bindings = <&kp LEFT_SHIFT>;
+        combo_esc {
+            bindings = <&kp ESCAPE>;
             key-positions = <0 1>;
         };
 
-        combo_rshift {
-            bindings = <&kp RIGHT_SHIFT>;
+        combo_del {
+            bindings = <&kp DELETE>;
             key-positions = <9 8>;
         };
 
         cb_MINUS {
             bindings = <&kp MINUS>;
-            key-positions = <4 3>;
+            key-positions = <13 14>;
         };
     };
 
