@@ -16,6 +16,15 @@
 #define SCROLL 5
 #define MEDIA_BT 6
 
+// Hold-tap tuning (same idea as roBa)
+// balanced: a quick roll like A then S stays "a s" instead of Ctrl+S.
+// require-prior-idle-ms: while typing fast, these keys always act as taps.
+&mt {
+    flavor = "balanced";
+    quick-tap-ms = <0>;
+    require-prior-idle-ms = <125>;
+};
+
 / {
     macros {
         zoom_in_wheel: zoom_in_wheel {
@@ -76,16 +85,22 @@
 
         combo_lshift {
             bindings = <&kp LEFT_SHIFT>;
+            timeout-ms = <30>;
+            require-prior-idle-ms = <150>;
             key-positions = <0 1>;
         };
 
         combo_rshift {
             bindings = <&kp RIGHT_SHIFT>;
+            timeout-ms = <30>;
+            require-prior-idle-ms = <150>;
             key-positions = <9 8>;
         };
 
         cb_MINUS {
             bindings = <&kp MINUS>;
+            timeout-ms = <30>;
+            require-prior-idle-ms = <150>;
             key-positions = <4 3>;
         };
     };
