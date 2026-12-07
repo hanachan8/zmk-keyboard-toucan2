@@ -66,7 +66,7 @@
         compatible = "zmk,conditional-layers";
 
         media_bt {
-            if-layers = <3 4>;
+            if-layers = <2 3>;
             then-layer = <6>;
         };
     };
@@ -74,12 +74,12 @@
     combos {
         compatible = "zmk,combos";
 
-        L-SHIFT {
+        combo_lshift {
             bindings = <&kp LEFT_SHIFT>;
-            key-positions = <0 1 0>;
+            key-positions = <0 1>;
         };
 
-        R-SHIFT {
+        combo_rshift {
             bindings = <&kp RIGHT_SHIFT>;
             key-positions = <9 8>;
         };
@@ -96,7 +96,7 @@
         default_layer {
             display-name = "DEFAULT";
             bindings = <
-&mt LALT Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 5 I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &lt 1 SEMI  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt 3 SPACE  &lt 1 TAB  &kp BSPC  &lt 4 ENTER  &kp RIGHT_WIN
+&mt LALT Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 5 I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &lt 1 SEMI  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt 2 SPACE  &lt 1 TAB  &kp BSPC  &lt 3 ENTER  &kp RIGHT_WIN
             >;
         };
 
