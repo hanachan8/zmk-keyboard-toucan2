@@ -84,14 +84,14 @@
         m_mouse {
             display-name = "M_MOUSE";
             bindings = <
-&kp LC(LS(TAB))  &kp UP  &kp UP_ARROW  &kp LC(TAB)  &zoom_in_wheel  &trans  &kp HOME  &trans  &kp PAGE_UP  &kp RALT  &trans  &kp LEFT_ARROW  &kp RIGHT  &kp RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &kp RCTRL  &trans  &kp LS(LG(LEFT_ARROW))  &trans  &kp LS(LG(RIGHT_ARROW))  &zoom_out_wheel  &trans  &kp END  &trans  &kp PAGE_DOWN  &kp RSHFT  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LS(LC(TAB))  &kp UP_ARROW  &kp LC(TAB)  &zoom_in_wheel  &trans  &kp HOME  &trans  &kp PAGE_UP  &kp RALT  &trans  &kp LEFT_ARROW  &kp RIGHT  &kp RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &kp RCTRL  &trans  &kp LS(LG(LEFT_ARROW))  &trans  &kp LS(LG(RIGHT_ARROW))  &zoom_out_wheel  &trans  &kp END  &trans  &kp PAGE_DOWN  &kp RSHFT  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         function {
             display-name = "FUNCTION";
             bindings = <
-&kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &mt LCTRL F4  &kp F5  &kp F6  &kp F11  &trans  &trans  &kp HASH  &kp MINUS  &kp LBKT  &kp RBKT  &mt LSHFT F1  &kp F2  &kp F3  &kp F10  &kp F13  &trans  &kp AMPS  &kp UNDER  &kp LPAR  &kp RPAR  &trans  &trans  &trans  &trans  &trans  &trans
+&kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &mt LCTRL F4  &kp F5  &kp F6  &kp F11  &trans  &kp HASH  &kp MINUS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH  &mt LSHFT F1  &kp F2  &kp F3  &kp F10  &kp F13  &kp AMPERSAND  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
