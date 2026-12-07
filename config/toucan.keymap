@@ -1,13 +1,13 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
 // Layer numbers.
 // TOUCH (4) is fixed: the Toucan2 trackpad turns it on while a finger is on the pad
 // (see is_touching_processor in boards/shields/toucan/toucan.dtsi).
 // SCROLL (5) turns trackpad movement into scrolling (scroller in toucan.dtsi).
+
 #define DEFAULT 0
 #define M_MOUSE 1
 #define FUNCTION 2
@@ -44,6 +44,16 @@
     };
 
     behaviors {
+        // hold: modifier / tap: mouse button
+
+        mt_mkp: mod_tap_mouse_button {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&mkp>;
+        };
+
         td_lang: td_language2_1 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -67,81 +77,50 @@
         default_layer {
             display-name = "DEFAULT";
             bindings = <
-                &kp LALT  &kp Q &kp W &lt SCROLL E &kp R &kp T   &kp Y &kp U &lt SCROLL I &kp O &kp P &kp DELETE
-                &kp LCTRL &kp A &kp S &kp D         &kp F &kp G   &kp H &kp J &kp K        &kp L &kp SEMI &lt M_MOUSE SQT
-                &kp LSHFT &kp Z &kp X &kp C         &kp V &kp B   &kp N &kp M &kp COMMA    &kp DOT &kp FSLH &kp ESC
-                                      &td_lang &lt FUNCTION SPACE &lt M_MOUSE TAB   &kp BSPC &lt NUMBER ENTER &kp RIGHT_WIN
+&mt LALT Q  &kp W  &lt SCROLL E  &kp R  &kp T  &kp Y  &kp U  &lt SCROLL I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &lt M_MOUSE SEMI  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt FUNCTION SPACE  &lt M_MOUSE TAB  &kp BSPC  &lt NUMBER ENTER  &kp RIGHT_WIN
             >;
         };
 
         m_mouse {
             display-name = "M_MOUSE";
             bindings = <
-                &trans &kp LC(LS(TAB))  &kp UP    &kp LC(TAB)        &zoom_in_wheel    &trans   &trans &kp HOME &trans    &kp PAGE_UP   &kp RALT &trans
-                &trans &kp LEFT         &kp DOWN  &kp RIGHT          &trans            &trans   &trans &trans   &mkp MB1  &trans        &mkp MB2 &kp RCTRL
-                &trans &kp LS(LG(LEFT)) &trans    &kp LS(LG(RIGHT)) &zoom_out_wheel   &trans   &trans &trans   &kp END   &mkp MB4      &kp PAGE_DOWN &kp RIGHT_SHIFT
-                                             &trans &trans &trans   &trans &trans &trans
+&trans  &kp LS(LC(TAB))  &kp UP_ARROW  &kp LC(TAB)  &zoom_in_wheel  &trans  &kp HOME  &trans  &kp PAGE_UP  &kp RALT  &trans  &kp LEFT_ARROW  &kp RIGHT  &kp RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &kp RCTRL  &trans  &kp LS(LG(LEFT_ARROW))  &trans  &kp LS(LG(RIGHT_ARROW))  &zoom_out_wheel  &trans  &kp END  &trans  &kp PAGE_DOWN  &kp RSHFT  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         function {
             display-name = "FUNCTION";
             bindings = <
-                &trans    &kp LALT  &kp F7 &kp F8 &kp F9 &kp F12   &kp AT   &kp TILDE &kp LBRC &kp RBRC &kp SEMI &trans
-                &kp LCTRL &kp F4    &kp F5 &kp F6 &kp F11 &trans   &trans   &kp HASH  &kp MINUS &kp LBKT &kp RBKT &kp COLON
-                &kp LSHFT &kp F1    &kp F2 &kp F3 &kp F10 &kp F13  &trans   &kp AMPS  &kp UNDER &kp LPAR &kp RPAR &kp BSLH
-                                            &trans &trans &trans   &trans &trans &trans
+&kp LALT  &kp F7  &kp F8  &kp F9  &kp F12  &kp AT  &kp TILDE  &kp LBRC  &kp RBRC  &kp SEMI  &kp LCTRL  &kp F4  &kp F5  &kp F6  &kp F11  &kp HASH  &kp MINUS  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH  &kp LSHFT  &kp F1  &kp F2  &kp F3  &kp F10  &kp AMPERSAND  &kp UNDER  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BACKSLASH  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         number {
             display-name = "NUMBER";
             bindings = <
-                &trans &kp KP_PLUS     &kp KP_NUMBER_7 &kp KP_NUMBER_8 &kp KP_NUMBER_9 &kp KP_MINUS   &trans &kp HOME &kp UP    &kp PAGE_UP   &kp RALT &trans
-                &trans &kp KP_ASTERISK &kp KP_NUMBER_4 &kp KP_NUMBER_5 &kp KP_NUMBER_6 &kp KP_SLASH   &trans &trans   &kp LEFT  &kp DOWN      &kp RIGHT &trans
-                &trans &kp KP_NUMBER_0 &kp KP_NUMBER_1 &kp KP_NUMBER_2 &kp KP_NUMBER_3 &kp KP_DOT     &kp EQUAL &trans &kp END &none         &kp PAGE_DOWN &kp DLLR
-                                               &trans &trans &trans   &trans &trans &trans
+&kp KP_PLUS  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_MINUS  &trans  &kp HOME  &kp UP  &kp PAGE_UP  &kp RALT  &kp KP_ASTERISK  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_SLASH  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp RCTRL  &kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT  &kp EQUAL  &trans  &kp END  &kp PAGE_DOWN  &kp RIGHT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
-        // Active only while a finger is on the trackpad (Toucan2 feature):
-        // thumb keys become mouse buttons.
         touch {
             display-name = "TOUCH";
             bindings = <
-                &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-                            &mkp MCLK &mkp LCLK &mkp RCLK           &mkp LCLK &mkp RCLK &mkp MCLK
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp MCLK  &mkp LCLK  &mkp RCLK  &mkp LCLK  &mkp RCLK  &mkp MCLK
             >;
         };
 
         scroll {
             display-name = "SCROLL";
             bindings = <
-                &trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-                                    &trans &trans &trans   &trans &trans &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         media_bt {
             display-name = "MEDIA_BT";
             bindings = <
-                &studio_unlock &trans &trans &trans &trans &kp C_VOL_UP   &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans
-                &trans &trans &trans &trans &trans &kp C_MUTE            &trans &bootloader &trans &trans &trans &trans
-                &trans &trans &trans &trans &trans &kp C_VOL_DN          &trans &sys_reset &trans &trans &trans &bt BT_CLR
-                                      &trans &trans &trans   &trans &trans &bt BT_CLR_ALL
+&studio_unlock  &trans  &trans  &trans  &kp C_VOL_UP  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &kp C_MUTE  &bootloader  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp C_VOL_DN  &sys_reset  &trans  &trans  &trans  &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &bt BT_CLR_ALL
             >;
-        };
-
-        extra_1 {
-                status = "reserved";
-        };
-
-        extra_2 {
-                status = "reserved";
         };
     };
 };
