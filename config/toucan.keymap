@@ -85,22 +85,16 @@
 
         combo_lshift {
             bindings = <&kp LEFT_SHIFT>;
-            timeout-ms = <30>;
-            require-prior-idle-ms = <150>;
             key-positions = <0 1>;
         };
 
         combo_rshift {
             bindings = <&kp RIGHT_SHIFT>;
-            timeout-ms = <30>;
-            require-prior-idle-ms = <150>;
             key-positions = <9 8>;
         };
 
         cb_MINUS {
             bindings = <&kp MINUS>;
-            timeout-ms = <30>;
-            require-prior-idle-ms = <150>;
             key-positions = <4 3>;
         };
     };
