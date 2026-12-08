@@ -1,4 +1,5 @@
 #include "toucan.dtsi"
+#include <dt-bindings/zmk/pointing.h>
 
 &pinctrl {
     spi0_default: spi0_default {
@@ -48,7 +49,8 @@ nice_view_spi: &spi0 {
     tap_drag: tap_drag {
         compatible = "zmk,input-processor-tap-drag";
         #input-processor-cells = <0>;
-        window-ms = <250>;   // max gap between the tap and the second touch
+        bindings = <&mkp LCLK>;
+        window-ms = <300>;   // max gap between the tap and the second touch
     };
 
     // Trackpad pointer acceleration (only the left half receives trackpad input).
