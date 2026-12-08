@@ -70,7 +70,7 @@
         scroll;
         two-finger-tap;
         single-tap;
-        press-and-hold;
+        // press-and-hold;  // off: use tap-and-drag (left half) instead of long-press drag
         //swipes;
         three-finger-swipe;
         three-finger-swipe-throttle-ms = <1200>;
