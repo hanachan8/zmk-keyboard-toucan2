@@ -1,0 +1,15 @@
+description: Tap, then touch and hold to drag with the left button.
+
+compatible: "zmk,input-processor-tap-drag"
+
+include: ip_zero_param.yaml
+
+properties:
+  window-ms:
+    type: int
+    default: 250
+    description: Max time between the first tap and the second touch.
+  suppress-ms:
+    type: int
+    default: 100
+    description: Ignore driver clicks for this long after a drag ends.

@@ -44,6 +44,13 @@ nice_view_spi: &spi0 {
 };
 
 / {
+    // Double tap and keep the finger down = left button held (drag / select)
+    tap_drag: tap_drag {
+        compatible = "zmk,input-processor-tap-drag";
+        #input-processor-cells = <0>;
+        window-ms = <250>;   // max gap between the tap and the second touch
+    };
+
     // Trackpad pointer acceleration (only the left half receives trackpad input).
     // Slow movement keeps its current speed; fast movement is sped up.
     pointer_accel: pointer_accel {
@@ -101,7 +108,7 @@ nice_view_spi: &spi0 {
 
 &trackpad_listener {
     status = "okay";
-    input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+    input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&tap_drag>, <&is_touching_processor>, <&swipe_button_mapper>;
 
     gesture {
         layers = <1>;   // GEST layer (config/toucan.keymap)
