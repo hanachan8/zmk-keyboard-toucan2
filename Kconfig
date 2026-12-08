@@ -3,3 +3,9 @@ config ZMK_INPUT_PROCESSOR_ACCELERATION
     default y
     depends on DT_HAS_ZMK_INPUT_PROCESSOR_ACCELERATION_ENABLED
     depends on ZMK_POINTING
+
+config ZMK_INPUT_PROCESSOR_TAP_DRAG
+    bool "Trackpad tap-and-drag input processor"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_TAP_DRAG_ENABLED
+    depends on ZMK_POINTING
