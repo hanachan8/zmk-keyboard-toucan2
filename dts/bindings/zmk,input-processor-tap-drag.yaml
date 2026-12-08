@@ -5,9 +5,13 @@ compatible: "zmk,input-processor-tap-drag"
 include: ip_zero_param.yaml
 
 properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: Behavior that holds the button, e.g. <&mkp LCLK>.
   window-ms:
     type: int
-    default: 250
+    default: 300
     description: Max time between the first tap and the second touch.
   suppress-ms:
     type: int
