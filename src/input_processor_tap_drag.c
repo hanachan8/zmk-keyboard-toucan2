@@ -1,12 +1,19 @@
 /*
- * Tap-and-drag for the Toucan2 trackpad.
+ * Tap-and-drag for the Toucan2 trackpad (works like a laptop touchpad).
  *
- * Tap, then touch again within window-ms and keep the finger down:
- * the left button is held until the finger lifts (drag / select).
- * If the second touch is just a short tap, it becomes press + release,
- * so a double tap still works as a double click.
+ * - Tap: the click is held back for window-ms. If the finger does not touch
+ *   again, the click is sent then (so a single tap click is slightly late).
+ * - Tap, then touch again within window-ms and keep the finger down:
+ *   only the left button press is sent (no click before it), held until
+ *   the finger lifts. Works for file drag and drop.
+ * - Quick double tap: click + click = double click.
  *
- * The held button is pressed/released through a behavior binding
+ * Events come from the right half over BLE, so their timing is loose:
+ * a tap click is told apart from press-and-hold by whether the finger was
+ * on the pad, and the first tap's click may even arrive after the second
+ * touch started; both orders are handled.
+ *
+ * The button is pressed/released through a behavior binding
  * (bindings = <&mkp LCLK>), so INPUT_BTN_TOUCH still reaches
  * is_touching_processor unchanged. Place it before is_touching_processor.
  */
@@ -36,16 +43,19 @@ struct tap_drag_config {
 };
 
 struct tap_drag_data {
+    const struct device *dev;
+    struct k_work_delayable click_work; /* sends a held-back tap click */
+    uint8_t input_device_index;
+    bool pending_click;     /* a tap click is being held back */
     bool touching;          /* finger on the pad (from INPUT_BTN_TOUCH) */
     int64_t touch_down_ms;  /* when the current/last touch started */
     int64_t touch_up_ms;    /* when the last touch ended */
-    int64_t last_tap_ms;    /* when the last tap click finished */
     bool tap_press_passed;  /* driver tap press seen, release pending */
     bool dragging;          /* we hold the left button */
-    bool late_mode;         /* drag started from a late tap click */
     int64_t drag_start_ms;
     int64_t drag_end_ms;
     bool suppress_after;    /* drop driver clicks just after the drag */
+    bool pass_next_tap;     /* after a double tap, send the 2nd click at once */
 };
 
 /*
@@ -59,17 +69,39 @@ struct tap_drag_data {
  *   pass its press, hold back its release -> button stays down;
  *   finger up -> release.
  */
-static void hold_button(const struct tap_drag_config *cfg,
-                        struct zmk_input_processor_state *state, bool pressed) {
+static void invoke_button(const struct tap_drag_config *cfg, uint8_t input_device_index,
+                          bool pressed) {
     struct zmk_behavior_binding_event ev = {
         .position = ZMK_VIRTUAL_KEY_POSITION_BEHAVIOR_INPUT_PROCESSOR(
-            state->input_device_index, TAP_DRAG_PROCESSOR_INDEX),
+            input_device_index, TAP_DRAG_PROCESSOR_INDEX),
         .timestamp = k_uptime_get(),
 #if IS_ENABLED(CONFIG_ZMK_SPLIT)
         .source = ZMK_POSITION_STATE_CHANGE_SOURCE_LOCAL,
 #endif
     };
     zmk_behavior_invoke_binding(cfg->binding, ev, pressed);
+}
+
+static void click_work_cb(struct k_work *work) {
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct tap_drag_data *data = CONTAINER_OF(dwork, struct tap_drag_data, click_work);
+    const struct tap_drag_config *cfg = data->dev->config;
+
+    if (!data->pending_click) {
+        return;
+    }
+    data->pending_click = false;
+    invoke_button(cfg, data->input_device_index, true);
+    invoke_button(cfg, data->input_device_index, false);
+}
+
+static void start_drag(const struct tap_drag_config *cfg, struct tap_drag_data *data,
+                       int64_t start_ms) {
+    data->pending_click = false;
+    k_work_cancel_delayable(&data->click_work);
+    data->dragging = true;
+    data->drag_start_ms = start_ms;
+    invoke_button(cfg, data->input_device_index, true);
 }
 
 static int tap_drag_handle_event(const struct device *dev, struct input_event *event,
@@ -82,20 +114,16 @@ static int tap_drag_handle_event(const struct device *dev, struct input_event *e
         return ZMK_INPUT_PROC_CONTINUE;
     }
 
+    data->input_device_index = state->input_device_index;
     int64_t now = k_uptime_get();
 
     if (event->code == INPUT_BTN_TOUCH) {
         if (event->value) {
             data->touching = true;
             data->touch_down_ms = now;
-            if (!data->dragging && data->last_tap_ms != 0 &&
-                now - data->last_tap_ms <= cfg->window_ms) {
-                /* Order A: the first tap's click already arrived. */
-                data->dragging = true;
-                data->late_mode = false;
-                data->drag_start_ms = now;
-                data->last_tap_ms = 0;
-                hold_button(cfg, state, true);
+            if (!data->dragging && data->pending_click) {
+                /* Tap, then touch again: drop the held-back click, hold the button. */
+                start_drag(cfg, data, now);
             }
         } else {
             data->touching = false;
@@ -103,11 +131,11 @@ static int tap_drag_handle_event(const struct device *dev, struct input_event *e
             if (data->dragging) {
                 data->dragging = false;
                 data->drag_end_ms = now;
-                /* Order B with a short second touch is a double tap: the
-                 * driver's second click must pass to make a double click. */
-                data->suppress_after = !(data->late_mode &&
-                                         now - data->drag_start_ms <= cfg->window_ms);
-                hold_button(cfg, state, false);
+                invoke_button(cfg, data->input_device_index, false);
+                /* A short second touch is a double tap: let the driver's
+                 * second click through to make a double click. */
+                data->suppress_after = now - data->drag_start_ms > cfg->window_ms;
+                data->pass_next_tap = !data->suppress_after;
             }
         }
         return ZMK_INPUT_PROC_CONTINUE; /* is_touching_processor still sees it */
@@ -125,26 +153,46 @@ static int tap_drag_handle_event(const struct device *dev, struct input_event *e
         return ZMK_INPUT_PROC_STOP;
     }
 
-    if (event->value) {
-        if (data->touching && now - data->touch_down_ms <= cfg->window_ms &&
-            data->touch_up_ms != 0 &&
-            data->touch_down_ms - data->touch_up_ms <= cfg->window_ms) {
-            /* Order B: late click from the first tap while the finger is
-             * down again. Hold the button until the finger lifts. */
-            data->dragging = true;
-            data->late_mode = true;
-            data->drag_start_ms = data->touch_down_ms;
-            data->last_tap_ms = 0;
-            hold_button(cfg, state, true);
-            return ZMK_INPUT_PROC_STOP;
+    if (data->pass_next_tap && !data->touching && now - data->drag_end_ms <= cfg->window_ms) {
+        /* Second click of a double tap: send it right away. */
+        if (!event->value) {
+            data->pass_next_tap = false;
         }
-        data->tap_press_passed = !data->touching; /* tap clicks come after lift */
-    } else {
-        data->last_tap_ms = data->tap_press_passed ? now : 0;
-        data->tap_press_passed = false;
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+    data->pass_next_tap = false;
+
+    if (event->value) {
+        if (data->touching) {
+            if (now - data->touch_down_ms <= cfg->window_ms && data->touch_up_ms != 0 &&
+                data->touch_down_ms - data->touch_up_ms <= cfg->window_ms) {
+                /* The first tap's click arrived after the second touch. */
+                start_drag(cfg, data, data->touch_down_ms);
+                return ZMK_INPUT_PROC_STOP;
+            }
+            data->tap_press_passed = false; /* press-and-hold: pass through */
+            return ZMK_INPUT_PROC_CONTINUE;
+        }
+        /* Tap click (finger already up): hold it back. */
+        data->tap_press_passed = true;
+        return ZMK_INPUT_PROC_STOP;
     }
 
+    /* release */
+    if (data->tap_press_passed) {
+        data->tap_press_passed = false;
+        data->pending_click = true;
+        k_work_reschedule(&data->click_work, K_MSEC(cfg->window_ms));
+        return ZMK_INPUT_PROC_STOP;
+    }
     return ZMK_INPUT_PROC_CONTINUE;
+}
+
+static int tap_drag_init(const struct device *dev) {
+    struct tap_drag_data *data = dev->data;
+    data->dev = dev;
+    k_work_init_delayable(&data->click_work, click_work_cb);
+    return 0;
 }
 
 static const struct zmk_input_processor_driver_api tap_drag_api = {
@@ -160,7 +208,7 @@ static const struct zmk_input_processor_driver_api tap_drag_api = {
         .window_ms = DT_INST_PROP(inst, window_ms),                           \
         .suppress_ms = DT_INST_PROP(inst, suppress_ms),                       \
     };                                                                         \
-    DEVICE_DT_INST_DEFINE(inst, NULL, NULL, &tap_drag_data_##inst,            \
+    DEVICE_DT_INST_DEFINE(inst, tap_drag_init, NULL, &tap_drag_data_##inst,            \
                           &tap_drag_config_##inst, POST_KERNEL,               \
                           CONFIG_ZMK_INPUT_PROCESSOR_INIT_PRIORITY,           \
                           &tap_drag_api);
