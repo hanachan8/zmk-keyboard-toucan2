@@ -108,12 +108,13 @@ nice_view_spi: &spi0 {
         track-remainders;
     };
 
-    // Three-finger swipe while GEST is held: nothing
+    // Three-finger swipe while GEST is held
+    // up: reopen closed tab / right: next desktop / down: close tab / left: previous desktop
     gest_swipe_mapper: gest_swipe_mapper {
         compatible = "zmk,input-processor-behaviors";
         #input-processor-cells = <0>;
         codes = <INPUT_BTN_NORTH INPUT_BTN_EAST INPUT_BTN_SOUTH INPUT_BTN_WEST>;
-        bindings = <&none>, <&none>, <&none>, <&none>;
+        bindings = <&kp LC(LS(T))>, <&kp LC(LG(RIGHT))>, <&kp LC(W)>, <&kp LC(LG(LEFT))>;
     };
 };
 
@@ -123,7 +124,7 @@ nice_view_spi: &spi0 {
 
     gesture {
         layers = <5>;   // GEST layer (config/toucan.keymap), above TOUCH (4)
-        // Pinch is ignored here (no zoom mapper); 3-finger swipes do nothing.
+        // Pinch is ignored here (no zoom mapper).
         input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&gest_undo_mapper>, <&zip_scroll_scaler 1 20>, <&tap_drag>, <&is_touching_processor>, <&gest_swipe_mapper>;
     };
 };
