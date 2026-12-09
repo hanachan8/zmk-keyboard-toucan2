@@ -118,14 +118,16 @@ nice_view_spi: &spi0 {
     };
 };
 
+// Two-finger scroll: one wheel step per 40 trackpad units (was 20; Android
+// skipped pages). Change the 40 in both lines below to tune.
 &trackpad_listener {
     status = "okay";
-    input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&tap_drag>, <&is_touching_processor>, <&swipe_button_mapper>;
+    input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 40>, <&zip_zoom_mapper>, <&tap_drag>, <&is_touching_processor>, <&swipe_button_mapper>;
 
     gesture {
         layers = <5>;   // GEST layer (config/toucan.keymap), above TOUCH (4)
         // Pinch is ignored here (no zoom mapper).
-        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&gest_undo_mapper>, <&zip_scroll_scaler 1 20>, <&tap_drag>, <&is_touching_processor>, <&gest_swipe_mapper>;
+        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&gest_undo_mapper>, <&zip_scroll_scaler 1 40>, <&tap_drag>, <&is_touching_processor>, <&gest_swipe_mapper>;
     };
 };
 
