@@ -109,7 +109,7 @@
         default_layer {
             display-name = "BASE";
             bindings = <
-&mt LALT Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMICOLON  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &lt 5 M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt 1 SPACE  &lt 5 TAB  &kp BSPC  &lt 2 ENTER  &kp RIGHT_WIN
+&mt LALT Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &mt LCTRL A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMICOLON  &mt LSHFT Z  &kp X  &kp C  &kp V  &kp B  &lt 5 N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &td_lang  &lt 1 SPACE  &lt 5 TAB  &kp BSPC  &lt 2 ENTER  &kp RIGHT_WIN
             >;
         };
 
@@ -123,7 +123,7 @@
         number {
             display-name = "NUM";
             bindings = <
-&kp KP_PLUS  &kp N7  &kp N8  &kp N9  &kp KP_MINUS  &trans  &kp HOME  &kp UP  &kp PAGE_UP  &kp RALT  &kp KP_ASTERISK  &kp NUMBER_4  &kp N5  &kp NUMBER_6  &kp KP_SLASH  &kp PERCENT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &mt COLON RCTRL  &kp N0  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_DOT  &kp EQUAL  &kp END  &trans  &kp PAGE_DOWN  &kp RIGHT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans
+&kp KP_PLUS  &kp N7  &kp N8  &kp N9  &kp KP_MINUS  &trans  &kp HOME  &kp UP  &kp PAGE_UP  &kp RALT  &kp KP_ASTERISK  &kp NUMBER_4  &kp N5  &kp NUMBER_6  &kp KP_SLASH  &kp PERCENT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &mt RCTRL COLON  &kp N0  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_DOT  &kp EQUAL  &kp END  &trans  &kp PAGE_DOWN  &kp RIGHT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
