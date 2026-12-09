@@ -23,6 +23,9 @@
 #include <drivers/input_processor.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(tap_drag, CONFIG_ZMK_LOG_LEVEL);
+
 #include <zmk/keymap.h>
 #include <zmk/behavior.h>
 #include <zmk/virtual_key_position.h>
@@ -118,6 +121,8 @@ static int tap_drag_handle_event(const struct device *dev, struct input_event *e
     int64_t now = k_uptime_get();
 
     if (event->code == INPUT_BTN_TOUCH) {
+        /* Debug trace: did the right half's touch up/down reach the left? */
+        LOG_INF("left got touch %s", event->value ? "down" : "up");
         if (event->value) {
             data->touching = true;
             data->touch_down_ms = now;
