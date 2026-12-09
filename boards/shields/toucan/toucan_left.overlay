@@ -98,13 +98,22 @@ nice_view_spi: &spi0 {
         track-remainders;
     };
 
-    // Three-finger swipe while GEST is held
-    // up: reopen closed tab / right: next desktop / down: close tab / left: previous desktop
+    // Two-finger left / right while GEST is held: Undo / Redo
+    gest_undo_mapper: gest_undo_mapper {
+        compatible = "zmk,input-processor-zoom";
+        #input-processor-cells = <0>;
+        event-code = <INPUT_REL_HWHEEL>;
+        sensitivity = <100>;          // larger = longer swipe per step
+        bindings = <&kp LC(Z)>, <&kp LC(Y)>;
+        track-remainders;
+    };
+
+    // Three-finger swipe while GEST is held: nothing
     gest_swipe_mapper: gest_swipe_mapper {
         compatible = "zmk,input-processor-behaviors";
         #input-processor-cells = <0>;
         codes = <INPUT_BTN_NORTH INPUT_BTN_EAST INPUT_BTN_SOUTH INPUT_BTN_WEST>;
-        bindings = <&kp LC(LS(T))>, <&kp LC(LG(RIGHT))>, <&kp LC(W)>, <&kp LC(LG(LEFT))>;
+        bindings = <&none>, <&none>, <&none>, <&none>;
     };
 };
 
@@ -113,9 +122,9 @@ nice_view_spi: &spi0 {
     input-processors = <&zip_xy_scaler 100 100>, <&pointer_accel>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&tap_drag>, <&is_touching_processor>, <&swipe_button_mapper>;
 
     gesture {
-        layers = <1>;   // GEST layer (config/toucan.keymap)
-        // No is_touching_processor here: the TOUCH layer stays off while GEST is held.
-        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&gest_swipe_mapper>;
+        layers = <5>;   // GEST layer (config/toucan.keymap), above TOUCH (4)
+        // Pinch is ignored here (no zoom mapper); 3-finger swipes do nothing.
+        input-processors = <&gest_xy_mapper>, <&gest_x_mapper>, <&gest_y_mapper>, <&gest_undo_mapper>, <&zip_scroll_scaler 1 20>, <&tap_drag>, <&is_touching_processor>, <&gest_swipe_mapper>;
     };
 };
 
