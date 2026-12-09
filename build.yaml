@@ -27,3 +27,13 @@ include:
     shield: toucan_right rgbled_adapter
   - board: seeeduino_xiao_ble
     shield: settings_reset
+  # Debug builds with USB logging (read the log over USB serial).
+  - board: seeeduino_xiao_ble
+    shield: toucan_right rgbled_adapter
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_INPUT_LOG_LEVEL_INF=y
+    artifact-name: toucan_right_logging
+  - board: seeeduino_xiao_ble
+    shield: toucan_left rgbled_adapter nice_view_gem
+    snippet: zmk-usb-logging
+    artifact-name: toucan_left_logging
